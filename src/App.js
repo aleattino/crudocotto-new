@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './styles.css';
 import OfflineNotice from './components/OfflineNotice';
 import InstallPrompt from './components/InstallPrompt';
+import Settings from './components/Settings';
 
 // Versione semplificata del componente per il debug
 const NeoBrutalismCrudoCotto = () => {
@@ -399,12 +400,27 @@ const NeoBrutalismCrudoCotto = () => {
   const [direzione, setDirezione] = useState('crudoCotto'); // 'crudoCotto' o 'cottoCrudo'
   const [risultato, setRisultato] = useState(null);
   const [fattore, setFattore] = useState(firstFoodItem.fattore || 1);
-  const [tema, setTema] = useState('light'); // 'light', 'dark'
+  const [tema, setTema] = useState(() => {
+    // Carica tema da localStorage
+    const saved = localStorage.getItem('crudocotto-tema');
+    return saved || 'light';
+  });
+  const [fontSize, setFontSize] = useState(() => {
+    // Carica fontSize da localStorage
+    const saved = localStorage.getItem('crudocotto-fontSize');
+    return saved || 'medium';
+  });
+  const [accentColor, setAccentColor] = useState(() => {
+    // Carica accentColor da localStorage
+    const saved = localStorage.getItem('crudocotto-accentColor');
+    return saved || 'blue';
+  });
   const [isCalcolando, setIsCalcolando] = useState(false);
   const [infoVisible, setInfoVisible] = useState(false);
   const [infoText, setInfoText] = useState(firstFoodItem.info || '');
   const [tipText, setTipText] = useState(firstFoodItem.tip || '');
-  
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
   const isDark = tema === 'dark';
   
   const risultatoRef = useRef(null);
@@ -610,7 +626,25 @@ const NeoBrutalismCrudoCotto = () => {
 
   // Cambia il tema
   const toggleTema = () => {
-    setTema(isDark ? 'light' : 'dark');
+    const newTema = isDark ? 'light' : 'dark';
+    setTema(newTema);
+    localStorage.setItem('crudocotto-tema', newTema);
+  };
+
+  // Gestori per le impostazioni
+  const handleTemaChange = (newTema) => {
+    setTema(newTema);
+    localStorage.setItem('crudocotto-tema', newTema);
+  };
+
+  const handleFontSizeChange = (newSize) => {
+    setFontSize(newSize);
+    localStorage.setItem('crudocotto-fontSize', newSize);
+  };
+
+  const handleAccentColorChange = (newColor) => {
+    setAccentColor(newColor);
+    localStorage.setItem('crudocotto-accentColor', newColor);
   };
 
   // Reset del form
@@ -653,7 +687,7 @@ const NeoBrutalismCrudoCotto = () => {
 
   return (
     <>
-      <div className="nb-app">
+      <div className="nb-app" data-font-size={fontSize} data-accent-color={accentColor}>
         <div className={`neobrutal-app ${isDark ? 'dark' : 'light'}`}>
           <div className="nb-noise-overlay"></div>
           
@@ -661,14 +695,23 @@ const NeoBrutalismCrudoCotto = () => {
             <div className="nb-logo">
               <h1>CrudoCotto</h1>
             </div>
-            
-            <button 
-              onClick={toggleTema}
-              className="nb-theme-toggle" 
-              aria-label={isDark ? "Passa al tema chiaro" : "Passa al tema scuro"}
-            >
-              {isDark ? '☀️' : '🌙'}
-            </button>
+
+            <div className="nb-header-buttons">
+              <button
+                onClick={toggleTema}
+                className="nb-theme-toggle"
+                aria-label={isDark ? "Passa al tema chiaro" : "Passa al tema scuro"}
+              >
+                {isDark ? '☀️' : '🌙'}
+              </button>
+              <button
+                onClick={() => setSettingsOpen(true)}
+                className="nb-settings-toggle"
+                aria-label="Apri impostazioni"
+              >
+                ⚙️
+              </button>
+            </div>
           </header>
           
           <main className="nb-main">
@@ -834,24 +877,30 @@ const NeoBrutalismCrudoCotto = () => {
               </div>
             )}
           </main>
-          
+
           <footer className="nb-footer">
-            <div className="nb-about">
-              <p className="nb-about-title">About</p>
-              <p className="nb-about-text">
-                Creato da <a href="https://github.com/aleattino" className="nb-link" target="_blank" rel="noopener noreferrer">Alessandro Attino</a>
-              </p>
-            </div>
             <div className="nb-copyright">
               CrudoCotto &copy; {new Date().getFullYear()}
             </div>
           </footer>
-          
+
           {/* Notifica offline */}
           <OfflineNotice />
-          
+
           {/* Prompt di installazione */}
           <InstallPrompt />
+
+          {/* Settings Modal */}
+          <Settings
+            isOpen={settingsOpen}
+            onClose={() => setSettingsOpen(false)}
+            tema={tema}
+            onTemaChange={handleTemaChange}
+            fontSize={fontSize}
+            onFontSizeChange={handleFontSizeChange}
+            accentColor={accentColor}
+            onAccentColorChange={handleAccentColorChange}
+          />
         </div>
       </div>
     </>
