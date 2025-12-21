@@ -624,13 +624,6 @@ const NeoBrutalismCrudoCotto = () => {
     }, 300);
   };
 
-  // Cambia il tema
-  const toggleTema = () => {
-    const newTema = isDark ? 'light' : 'dark';
-    setTema(newTema);
-    localStorage.setItem('crudocotto-tema', newTema);
-  };
-
   // Gestori per le impostazioni
   const handleTemaChange = (newTema) => {
     setTema(newTema);
@@ -696,22 +689,13 @@ const NeoBrutalismCrudoCotto = () => {
               <h1>CrudoCotto</h1>
             </div>
 
-            <div className="nb-header-buttons">
-              <button
-                onClick={toggleTema}
-                className="nb-theme-toggle"
-                aria-label={isDark ? "Passa al tema chiaro" : "Passa al tema scuro"}
-              >
-                {isDark ? '☀️' : '🌙'}
-              </button>
-              <button
-                onClick={() => setSettingsOpen(true)}
-                className="nb-settings-toggle"
-                aria-label="Apri impostazioni"
-              >
-                ⚙️
-              </button>
-            </div>
+            <button
+              onClick={() => setSettingsOpen(true)}
+              className="nb-settings-toggle"
+              aria-label="Apri impostazioni"
+            >
+              ⚙️
+            </button>
           </header>
           
           <main className="nb-main">
@@ -880,7 +864,7 @@ const NeoBrutalismCrudoCotto = () => {
 
           <footer className="nb-footer">
             <div className="nb-copyright">
-              CrudoCotto &copy; {new Date().getFullYear()}
+              &copy; {new Date().getFullYear()} Alessandro Attino
             </div>
           </footer>
 

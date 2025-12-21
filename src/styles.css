@@ -49,15 +49,15 @@
 .neobrutal-app {
   --nb-primary: #ff6b6b;
   --nb-secondary: #4ecdc4;
-  --nb-accent: #ffe66d;
   --nb-text: #1a1a1a;
   --nb-bg: #ffffff;
   --nb-card: #ffffff;
   --nb-shadow: 6px 6px 0px rgba(0, 0, 0, 0.8);
   --nb-border: 3px solid #1a1a1a;
   --nb-radius: 0px;
-  
+
   font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--nb-font-base, 16px);
   background-color: var(--nb-bg);
   color: var(--nb-text);
   min-height: 100vh;
@@ -71,7 +71,6 @@
 .neobrutal-app.dark {
   --nb-primary: #ff6b6b;
   --nb-secondary: #4ecdc4;
-  --nb-accent: #ffe66d;
   --nb-text: #ffffff;
   --nb-bg: #1a1a1a;
   --nb-card: #2d2d2d;
@@ -114,16 +113,10 @@
   letter-spacing: -0.05em;
 }
 
-.nb-header-buttons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.nb-theme-toggle,
 .nb-settings-toggle {
   width: 3.5rem;
   height: 3.5rem;
-  background-color: var(--nb-secondary);
+  background-color: var(--nb-accent, #3b82f6);
   border: var(--nb-border);
   box-shadow: var(--nb-shadow);
   font-size: 1.5rem;
@@ -131,21 +124,15 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: all 0.2s ease;
   flex-shrink: 0;
 }
 
-.nb-settings-toggle {
-  background-color: var(--nb-accent);
-}
-
-.nb-theme-toggle:hover,
 .nb-settings-toggle:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8);
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.8);
 }
 
-.nb-theme-toggle:active,
 .nb-settings-toggle:active {
   transform: translate(2px, 2px);
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);

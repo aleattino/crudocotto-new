@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './Settings.css';
 
 const Settings = ({ isOpen, onClose, tema, onTemaChange, fontSize, onFontSizeChange, accentColor, onAccentColorChange }) => {
-  const [activeTab, setActiveTab] = useState('about');
+  const [activeTab, setActiveTab] = useState('preferences');
 
   if (!isOpen) return null;
 
@@ -32,67 +32,21 @@ const Settings = ({ isOpen, onClose, tema, onTemaChange, fontSize, onFontSizeCha
         {/* Tabs */}
         <div className="settings-tabs">
           <button
-            onClick={() => setActiveTab('about')}
-            className={`settings-tab ${activeTab === 'about' ? 'active' : ''}`}
-          >
-            About
-          </button>
-          <button
             onClick={() => setActiveTab('preferences')}
             className={`settings-tab ${activeTab === 'preferences' ? 'active' : ''}`}
           >
             Preferenze
           </button>
+          <button
+            onClick={() => setActiveTab('about')}
+            className={`settings-tab ${activeTab === 'about' ? 'active' : ''}`}
+          >
+            About
+          </button>
         </div>
 
         {/* Content */}
         <div className="settings-content">
-          {activeTab === 'about' && (
-            <div className="settings-section about-section">
-              <div className="about-logo">
-                <h1 className="about-app-name">CrudoCotto</h1>
-                <p className="about-tagline">Convertitore Crudo-Cotto</p>
-              </div>
-
-              <div className="about-info">
-                <div className="about-item">
-                  <span className="about-label">Versione</span>
-                  <span className="about-value">v{appVersion}</span>
-                </div>
-
-                <div className="about-item">
-                  <span className="about-label">Sviluppatore</span>
-                  <span className="about-value">{developer}</span>
-                </div>
-
-                <div className="about-item">
-                  <span className="about-label">GitHub</span>
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="about-link"
-                  >
-                    {githubUrl}
-                  </a>
-                </div>
-
-                <div className="about-item">
-                  <span className="about-label">Licenza</span>
-                  <span className="about-value">{license}</span>
-                </div>
-              </div>
-
-              <div className="about-description">
-                <p>
-                  CrudoCotto è un'app web che ti aiuta a convertire le quantità degli alimenti
-                  tra crudo e cotto, utilizzando fattori di conversione scientifici per pasta,
-                  riso, verdure, carne, pesce e legumi.
-                </p>
-              </div>
-            </div>
-          )}
-
           {activeTab === 'preferences' && (
             <div className="settings-section preferences-section">
               {/* Tema */}
@@ -178,6 +132,52 @@ const Settings = ({ isOpen, onClose, tema, onTemaChange, fontSize, onFontSizeCha
                     />
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'about' && (
+            <div className="settings-section about-section">
+              <div className="about-logo">
+                <h1 className="about-app-name">CrudoCotto</h1>
+                <p className="about-tagline">Convertitore Crudo-Cotto</p>
+              </div>
+
+              <div className="about-info">
+                <div className="about-item">
+                  <span className="about-label">Versione</span>
+                  <span className="about-value">v{appVersion}</span>
+                </div>
+
+                <div className="about-item">
+                  <span className="about-label">Sviluppatore</span>
+                  <span className="about-value">{developer}</span>
+                </div>
+
+                <div className="about-item">
+                  <span className="about-label">GitHub</span>
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-link"
+                  >
+                    {githubUrl}
+                  </a>
+                </div>
+
+                <div className="about-item">
+                  <span className="about-label">Licenza</span>
+                  <span className="about-value">{license}</span>
+                </div>
+              </div>
+
+              <div className="about-description">
+                <p>
+                  CrudoCotto è un'app web che ti aiuta a convertire le quantità degli alimenti
+                  tra crudo e cotto, utilizzando fattori di conversione scientifici per pasta,
+                  riso, verdure, carne, pesce e legumi.
+                </p>
               </div>
             </div>
           )}
