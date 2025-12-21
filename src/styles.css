@@ -6,6 +6,46 @@
   box-sizing: border-box;
 }
 
+/* Font Size Variables */
+.nb-app[data-font-size="small"] {
+  --nb-font-base: 14px;
+  --nb-font-label: 12px;
+  --nb-font-title: 20px;
+}
+
+.nb-app[data-font-size="medium"] {
+  --nb-font-base: 16px;
+  --nb-font-label: 14px;
+  --nb-font-title: 24px;
+}
+
+.nb-app[data-font-size="large"] {
+  --nb-font-base: 18px;
+  --nb-font-label: 16px;
+  --nb-font-title: 28px;
+}
+
+/* Accent Color Variables */
+.nb-app[data-accent-color="blue"] {
+  --nb-accent: #3b82f6;
+}
+
+.nb-app[data-accent-color="green"] {
+  --nb-accent: #10b981;
+}
+
+.nb-app[data-accent-color="orange"] {
+  --nb-accent: #f97316;
+}
+
+.nb-app[data-accent-color="purple"] {
+  --nb-accent: #a855f7;
+}
+
+.nb-app[data-accent-color="red"] {
+  --nb-accent: #ef4444;
+}
+
 .neobrutal-app {
   --nb-primary: #ff6b6b;
   --nb-secondary: #4ecdc4;
@@ -74,7 +114,13 @@
   letter-spacing: -0.05em;
 }
 
-.nb-theme-toggle {
+.nb-header-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nb-theme-toggle,
+.nb-settings-toggle {
   width: 3.5rem;
   height: 3.5rem;
   background-color: var(--nb-secondary);
@@ -87,16 +133,20 @@
   cursor: pointer;
   transition: transform 0.2s;
   flex-shrink: 0;
-  position: relative;
-  right: -3px;
 }
 
-.nb-theme-toggle:hover {
+.nb-settings-toggle {
+  background-color: var(--nb-accent);
+}
+
+.nb-theme-toggle:hover,
+.nb-settings-toggle:hover {
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8);
 }
 
-.nb-theme-toggle:active {
+.nb-theme-toggle:active,
+.nb-settings-toggle:active {
   transform: translate(2px, 2px);
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
 }
@@ -178,7 +228,7 @@
 }
 
 .nb-label {
-  font-size: 1rem;
+  font-size: var(--nb-font-label, 14px);
   font-weight: 600;
   margin-bottom: 0.5rem;
   display: block;
@@ -240,7 +290,7 @@
   background: transparent;
   color: var(--nb-text);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
+  font-size: var(--nb-font-base, 16px);
   appearance: none;
   outline: none;
 }
@@ -277,7 +327,7 @@
   box-shadow: var(--nb-shadow);
   padding: 1rem;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.125rem;
+  font-size: var(--nb-font-base, 16px);
   font-weight: 700;
   color: white;
   cursor: pointer;
