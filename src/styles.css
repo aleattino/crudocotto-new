@@ -25,25 +25,30 @@
   --nb-font-title: 28px;
 }
 
-/* Accent Color Variables */
+/* Accent Color Variables - Doppi colori (UI + Tooltip) */
+.nb-app[data-accent-color="red"] {
+  --nb-accent-primary: #FF6B6B;
+  --nb-accent-secondary: #FFE66D;
+}
+
 .nb-app[data-accent-color="blue"] {
-  --nb-accent: #3b82f6;
+  --nb-accent-primary: #3b82f6;
+  --nb-accent-secondary: #93C5FD;
 }
 
 .nb-app[data-accent-color="green"] {
-  --nb-accent: #10b981;
+  --nb-accent-primary: #10b981;
+  --nb-accent-secondary: #6EE7B7;
 }
 
 .nb-app[data-accent-color="orange"] {
-  --nb-accent: #f97316;
+  --nb-accent-primary: #f97316;
+  --nb-accent-secondary: #FED7AA;
 }
 
 .nb-app[data-accent-color="purple"] {
-  --nb-accent: #a855f7;
-}
-
-.nb-app[data-accent-color="red"] {
-  --nb-accent: #ef4444;
+  --nb-accent-primary: #a855f7;
+  --nb-accent-secondary: #D8B4FE;
 }
 
 .neobrutal-app {
@@ -116,7 +121,7 @@
 .nb-settings-toggle {
   width: 3.5rem;
   height: 3.5rem;
-  background-color: var(--nb-accent, #3b82f6);
+  background-color: var(--nb-accent-primary, #FF6B6B);
   border: var(--nb-border);
   box-shadow: var(--nb-shadow);
   font-size: 1.5rem;
@@ -224,15 +229,16 @@
 .nb-info-btn {
   width: 1.5rem;
   height: 1.5rem;
-  background-color: var(--nb-accent);
-  border: 2px solid var(--nb-text);
-  border-radius: 50%;
+  background-color: #000;
+  border: 2px solid #000;
+  border-radius: 0;
   margin-left: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   font-style: italic;
+  color: #fff;
   cursor: pointer;
   font-size: 0.875rem;
   transition: transform 0.2s;
@@ -351,16 +357,17 @@
   top: 100%;
   margin-top: 0.5rem;
   width: 100%;
-  background-color: var(--nb-accent);
+  background-color: var(--nb-accent-secondary, #FFE66D);
   border: var(--nb-border);
   box-shadow: var(--nb-shadow);
   padding: 1.5rem;
   z-index: 10;
   animation: nb-pop 0.3s ease-out forwards;
+  color: #000;
 }
 
 .dark .nb-info-tooltip {
-  color: #000000;
+  color: #000;
 }
 
 @keyframes nb-pop {
@@ -463,18 +470,19 @@
 
 .nb-cooking-tip {
   display: flex;
-  background-color: var(--nb-accent);
+  background-color: var(--nb-accent-secondary, #FFE66D);
   border: var(--nb-border);
   padding: 1rem;
   gap: 1rem;
   animation: nb-fade-in 0.5s ease-out forwards;
   animation-delay: 0.3s;
   opacity: 0;
+  color: #000;
 }
 
 .dark .nb-cooking-tip {
-  background-color: var(--nb-accent);
-  color: #000000;
+  background-color: var(--nb-accent-secondary, #FFE66D);
+  color: #000;
 }
 
 @keyframes nb-fade-in {

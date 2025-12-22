@@ -413,7 +413,7 @@ const NeoBrutalismCrudoCotto = () => {
   const [accentColor, setAccentColor] = useState(() => {
     // Carica accentColor da localStorage
     const saved = localStorage.getItem('crudocotto-accentColor');
-    return saved || 'blue';
+    return saved || 'red';
   });
   const [isCalcolando, setIsCalcolando] = useState(false);
   const [infoVisible, setInfoVisible] = useState(false);

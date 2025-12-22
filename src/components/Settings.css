@@ -87,21 +87,24 @@
   border: 3px solid var(--nb-border);
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 0;
   font-size: 20px;
   font-weight: bold;
   color: var(--nb-text);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s ease;
+  box-shadow: 2px 2px 0 var(--nb-shadow);
 }
 
 .settings-close-btn:hover {
   background: var(--nb-hover);
-  transform: rotate(90deg);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
 }
 
 .settings-close-btn:active {
-  transform: rotate(90deg) scale(0.95);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--nb-shadow);
 }
 
 /* Tabs */
