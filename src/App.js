@@ -694,7 +694,10 @@ const NeoBrutalismCrudoCotto = () => {
               className="nb-settings-toggle"
               aria-label="Apri impostazioni"
             >
-              ⚙️
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 1v6m0 6v6M6 12H1m6 0h6m6 0h5m-5.6-5.6L21 3.8M3.8 21l2.6-2.6m0-12L3.8 3.8M21 21l-2.6-2.6"/>
+              </svg>
             </button>
           </header>
           
@@ -854,7 +857,13 @@ const NeoBrutalismCrudoCotto = () => {
                 {/* Cooking Tip */}
                 {tipText && (
                   <div className="nb-cooking-tip">
-                    <div className="nb-tip-icon">💡</div>
+                    <div className="nb-tip-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                      </svg>
+                    </div>
                     <p className="nb-tip-text">{tipText}</p>
                   </div>
                 )}
