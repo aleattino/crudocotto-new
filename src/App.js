@@ -875,12 +875,6 @@ const NeoBrutalismCrudoCotto = () => {
             )}
           </main>
 
-          <footer className="nb-footer">
-            <div className="nb-copyright">
-              &copy; {new Date().getFullYear()} Alessandro Attino
-            </div>
-          </footer>
-
           {/* Notifica offline */}
           <OfflineNotice />
 
