@@ -694,9 +694,13 @@ const NeoBrutalismCrudoCotto = () => {
               className="nb-settings-toggle"
               aria-label="Apri impostazioni"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 1v6m0 6v6M6 12H1m6 0h6m6 0h5m-5.6-5.6L21 3.8M3.8 21l2.6-2.6m0-12L3.8 3.8M21 21l-2.6-2.6"/>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <line x1="4" y1="6" x2="16" y2="6"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="18" x2="12" y2="18"/>
+                <circle cx="18" cy="6" r="2" fill="currentColor"/>
+                <circle cx="8" cy="12" r="2" fill="currentColor"/>
+                <circle cx="16" cy="18" r="2" fill="currentColor"/>
               </svg>
             </button>
           </header>
