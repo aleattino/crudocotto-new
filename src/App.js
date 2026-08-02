@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import './styles.css';
 import OfflineNotice from './components/OfflineNotice';
 import InstallPrompt from './components/InstallPrompt';
-import Settings from './components/Settings';
 
 // Versione semplificata del componente per il debug
 const NeoBrutalismCrudoCotto = () => {
@@ -400,27 +399,12 @@ const NeoBrutalismCrudoCotto = () => {
   const [direzione, setDirezione] = useState('crudoCotto'); // 'crudoCotto' o 'cottoCrudo'
   const [risultato, setRisultato] = useState(null);
   const [fattore, setFattore] = useState(firstFoodItem.fattore || 1);
-  const [tema, setTema] = useState(() => {
-    // Carica tema da localStorage
-    const saved = localStorage.getItem('crudocotto-tema');
-    return saved || 'light';
-  });
-  const [fontSize, setFontSize] = useState(() => {
-    // Carica fontSize da localStorage
-    const saved = localStorage.getItem('crudocotto-fontSize');
-    return saved || 'medium';
-  });
-  const [accentColor, setAccentColor] = useState(() => {
-    // Carica accentColor da localStorage
-    const saved = localStorage.getItem('crudocotto-accentColor');
-    return saved || 'red';
-  });
+  const [tema, setTema] = useState('light'); // 'light', 'dark'
   const [isCalcolando, setIsCalcolando] = useState(false);
   const [infoVisible, setInfoVisible] = useState(false);
   const [infoText, setInfoText] = useState(firstFoodItem.info || '');
   const [tipText, setTipText] = useState(firstFoodItem.tip || '');
-  const [settingsOpen, setSettingsOpen] = useState(false);
-
+  
   const isDark = tema === 'dark';
   
   const risultatoRef = useRef(null);
@@ -624,20 +608,9 @@ const NeoBrutalismCrudoCotto = () => {
     }, 300);
   };
 
-  // Gestori per le impostazioni
-  const handleTemaChange = (newTema) => {
-    setTema(newTema);
-    localStorage.setItem('crudocotto-tema', newTema);
-  };
-
-  const handleFontSizeChange = (newSize) => {
-    setFontSize(newSize);
-    localStorage.setItem('crudocotto-fontSize', newSize);
-  };
-
-  const handleAccentColorChange = (newColor) => {
-    setAccentColor(newColor);
-    localStorage.setItem('crudocotto-accentColor', newColor);
+  // Cambia il tema
+  const toggleTema = () => {
+    setTema(isDark ? 'light' : 'dark');
   };
 
   // Reset del form
@@ -679,222 +652,202 @@ const NeoBrutalismCrudoCotto = () => {
   }, []);
 
   return (
-    <>
-      <div className="nb-app" data-font-size={fontSize} data-accent-color={accentColor}>
-        <div className={`neobrutal-app ${isDark ? 'dark' : 'light'}`}>
-          <div className="nb-noise-overlay"></div>
-          
-          <header className="nb-header">
-            <div className="nb-logo">
-              <h1>CrudoCotto</h1>
-            </div>
+    <div className={`neobrutal-app ${isDark ? 'dark' : 'light'}`}>
+      <div className="nb-noise-overlay"></div>
 
+      <header className="nb-header">
+        <div className="nb-logo">
+          <h1>CrudoCotto</h1>
+        </div>
+
+        <button
+          onClick={toggleTema}
+          className="nb-theme-toggle"
+          aria-label={isDark ? "Passa al tema chiaro" : "Passa al tema scuro"}
+        >
+          {isDark ? '☀️' : '🌙'}
+        </button>
+      </header>
+
+      <main className="nb-main">
+        <div className="nb-card nb-main-card">
+          {/* Direzione della conversione */}
+          <div className="nb-toggle-track">
             <button
-              onClick={() => setSettingsOpen(true)}
-              className="nb-settings-toggle"
-              aria-label="Apri impostazioni"
+              onClick={() => handleDirezioneChange('crudoCotto')}
+              className={`nb-toggle-option ${direzione === 'crudoCotto' ? 'active' : ''}`}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                <line x1="4" y1="6" x2="16" y2="6"/>
-                <line x1="4" y1="12" x2="20" y2="12"/>
-                <line x1="4" y1="18" x2="12" y2="18"/>
-                <circle cx="18" cy="6" r="2" fill="currentColor"/>
-                <circle cx="8" cy="12" r="2" fill="currentColor"/>
-                <circle cx="16" cy="18" r="2" fill="currentColor"/>
-              </svg>
+              Da crudo a cotto
             </button>
-          </header>
-          
-          <main className="nb-main">
-            <div className="nb-card nb-main-card">
-              {/* Toggle direction conversion */}
-              <div className="nb-toggle-container">
-                <div className="nb-toggle-track">
-                  <button 
-                    onClick={() => handleDirezioneChange('crudoCotto')}
-                    className={`nb-toggle-option ${direzione === 'crudoCotto' ? 'active' : ''}`}
-                  >
-                    Da crudo a cotto
-                  </button>
-                  <button 
-                    onClick={() => handleDirezioneChange('cottoCrudo')}
-                    className={`nb-toggle-option ${direzione === 'cottoCrudo' ? 'active' : ''}`}
-                  >
-                    Da cotto a crudo
-                  </button>
-                </div>
-              </div>
-              
-              {/* Category Selection */}
-              <div className="nb-field">
-                <label className="nb-label">
-                  Categoria
-                </label>
-                <div className="nb-select-wrapper">
-                  <select 
-                    value={categoria}
-                    onChange={handleCategoriaChange}
-                    className="nb-select"
-                  >
-                    {/* Accesso sicuro alle chiavi */}
-                    {Object.keys(conversionData || {}).map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
-                    ))}
-                  </select>
-                  <span className="nb-select-arrow">↓</span>
-                </div>
-              </div>
-              
-              {/* Food Selection with Info Button */}
-              <div className="nb-field">
-                <div className="nb-label-row">
-                  <label className="nb-label">
-                    Alimento
-                  </label>
-                  <button 
-                    ref={infoButtonRef}
-                    onClick={showInfo}
-                    className="nb-info-btn"
-                    aria-label="Informazioni sull'alimento"
-                  >
-                    i
-                  </button>
-                </div>
-                <div className="nb-select-wrapper">
-                  <select 
-                    value={alimento}
-                    onChange={handleAlimentoChange}
-                    className="nb-select"
-                  >
-                    {/* Sicurezza nel mappare gli alimenti */}
-                    {conversionData && categoria && conversionData[categoria] && 
-                     Array.isArray(conversionData[categoria]) 
-                      ? conversionData[categoria].map(item => (
-                        <option key={item.alimento} value={item.alimento}>
-                          {item.alimento}
-                        </option>
-                      )) 
-                      : null
-                    }
-                  </select>
-                  <span className="nb-select-arrow">↓</span>
-                </div>
-                
-                {/* Info Tooltip */}
-                {infoVisible && (
-                  <div ref={infoRef} className="nb-info-tooltip">
-                    <button 
-                      onClick={() => setInfoVisible(false)}
-                      className="nb-tooltip-close-btn"
-                      aria-label="Chiudi informazioni"
-                    >
-                      ✕
-                    </button>
-                    
-                    <h4 className="nb-tooltip-title">{alimento}</h4>
-                    <p className="nb-tooltip-content">{infoText}</p>
-                  </div>
-                )}
-              </div>
-              
-              {/* Quantity Input */}
-              <div className="nb-field">
-                <label className="nb-label">
-                  Quantità in grammi ({direzione === 'crudoCotto' ? 'crudo' : 'cotto'})
-                </label>
-                <div className="nb-input-wrapper">
-                  <input 
-                    ref={inputRef}
-                    type="text" 
-                    inputMode="decimal"
-                    value={quantita}
-                    onChange={handleQuantitaChange}
-                    placeholder="Inserisci la quantità in grammi" 
-                    className="nb-input"
-                  />
-                  <span className="nb-input-suffix">g</span>
-                </div>
-              </div>
-              
-              {/* Action Button */}
-              <button 
-                onClick={calcolaRisultato}
-                disabled={!quantita || isCalcolando}
-                className={!quantita || isCalcolando ? 'nb-button disabled' : 'nb-button'}
+            <button
+              onClick={() => handleDirezioneChange('cottoCrudo')}
+              className={`nb-toggle-option ${direzione === 'cottoCrudo' ? 'active' : ''}`}
+            >
+              Da cotto a crudo
+            </button>
+          </div>
+
+          {/* Selezione della categoria */}
+          <div className="nb-field">
+            <label className="nb-label">
+              Categoria
+            </label>
+            <div className="nb-select-wrapper">
+              <select
+                value={categoria}
+                onChange={handleCategoriaChange}
+                className="nb-select"
               >
-                {isCalcolando ? 'Calcolando...' : 'Calcola'}
+                {/* Accesso sicuro alle chiavi */}
+                {Object.keys(conversionData || {}).map(cat => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+              <span className="nb-select-arrow">↓</span>
+            </div>
+          </div>
+
+          {/* Selezione dell'alimento con pulsante info */}
+          <div className="nb-field">
+            <div className="nb-label-row">
+              <label className="nb-label">
+                Alimento
+              </label>
+              <button
+                ref={infoButtonRef}
+                onClick={showInfo}
+                className="nb-info-btn"
+                aria-label="Informazioni sull'alimento"
+              >
+                i
               </button>
             </div>
-            
-            {/* Result Card */}
-            {risultato && (
-              <div 
-                ref={risultatoRef}
-                className="nb-card nb-result-card"
+            <div className="nb-select-wrapper">
+              <select
+                value={alimento}
+                onChange={handleAlimentoChange}
+                className="nb-select"
               >
-                {/* Close button */}
-                <button 
-                  onClick={resetForm}
-                  className="nb-close-btn"
-                  aria-label="Chiudi risultato"
+                {/* Sicurezza nel mappare gli alimenti */}
+                {conversionData && categoria && conversionData[categoria] &&
+                 Array.isArray(conversionData[categoria])
+                  ? conversionData[categoria].map(item => (
+                    <option key={item.alimento} value={item.alimento}>
+                      {item.alimento}
+                    </option>
+                  ))
+                  : null
+                }
+              </select>
+              <span className="nb-select-arrow">↓</span>
+            </div>
+
+            {/* Riquadro informativo */}
+            {infoVisible && (
+              <div ref={infoRef} className="nb-info-tooltip">
+                <button
+                  onClick={() => setInfoVisible(false)}
+                  className="nb-tooltip-close-btn"
+                  aria-label="Chiudi informazioni"
                 >
                   ✕
                 </button>
-                
-                <h3 className="nb-card-title">
-                  Risultato della conversione
-                </h3>
-                
-                <div className="nb-result">
-                  <div className="nb-result-value">
-                    {risultato} g
-                  </div>
-                  <div className="nb-result-unit">
-                    {direzione === 'crudoCotto' ? 'cotto' : 'crudo'}
-                  </div>
-                </div>
-                
-                <div className="nb-factor-badge">
-                  Fattore di conversione: {fattore.toFixed(2)}
-                </div>
-                
-                {/* Cooking Tip */}
-                {tipText && (
-                  <div className="nb-cooking-tip">
-                    <div className="nb-tip-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                      </svg>
-                    </div>
-                    <p className="nb-tip-text">{tipText}</p>
-                  </div>
-                )}
+
+                <h4 className="nb-tooltip-title">{alimento}</h4>
+                <p className="nb-tooltip-content">{infoText}</p>
               </div>
             )}
-          </main>
+          </div>
 
-          {/* Notifica offline */}
-          <OfflineNotice />
+          {/* Quantità */}
+          <div className="nb-field">
+            <label className="nb-label">
+              Quantità in grammi ({direzione === 'crudoCotto' ? 'crudo' : 'cotto'})
+            </label>
+            <div className="nb-input-wrapper">
+              <input
+                ref={inputRef}
+                type="text"
+                inputMode="decimal"
+                value={quantita}
+                onChange={handleQuantitaChange}
+                placeholder="Inserisci la quantità in grammi"
+                className="nb-input"
+              />
+              <span className="nb-input-suffix">g</span>
+            </div>
+          </div>
 
-          {/* Prompt di installazione */}
-          <InstallPrompt />
-
-          {/* Settings Modal */}
-          <Settings
-            isOpen={settingsOpen}
-            onClose={() => setSettingsOpen(false)}
-            tema={tema}
-            onTemaChange={handleTemaChange}
-            fontSize={fontSize}
-            onFontSizeChange={handleFontSizeChange}
-            accentColor={accentColor}
-            onAccentColorChange={handleAccentColorChange}
-          />
+          {/* Pulsante di calcolo */}
+          <button
+            onClick={calcolaRisultato}
+            disabled={!quantita || isCalcolando}
+            className={!quantita || isCalcolando ? 'nb-button disabled' : 'nb-button'}
+          >
+            {isCalcolando ? 'Calcolando...' : 'Calcola'}
+          </button>
         </div>
-      </div>
-    </>
+
+        {/* Risultato */}
+        {risultato && (
+          <div
+            ref={risultatoRef}
+            className="nb-card nb-result-card"
+          >
+            <button
+              onClick={resetForm}
+              className="nb-close-btn"
+              aria-label="Chiudi risultato"
+            >
+              ✕
+            </button>
+
+            <h3 className="nb-card-title">
+              Risultato della conversione
+            </h3>
+
+            <div className="nb-result">
+              <div className="nb-result-value">
+                {risultato} g
+              </div>
+              <div className="nb-result-unit">
+                {direzione === 'crudoCotto' ? 'cotto' : 'crudo'}
+              </div>
+            </div>
+
+            <div className="nb-factor-badge">
+              Fattore di conversione: {fattore.toFixed(2)}
+            </div>
+
+            {/* Consiglio di cottura */}
+            {tipText && (
+              <div className="nb-cooking-tip">
+                <div className="nb-tip-icon">💡</div>
+                <p className="nb-tip-text">{tipText}</p>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      <footer className="nb-footer">
+        <div className="nb-about">
+          <h2 className="nb-about-title">About</h2>
+          <p className="nb-about-text">
+            Creato da <a href="https://github.com/aleattino" className="nb-link" target="_blank" rel="noopener noreferrer">Alessandro Attino</a>
+          </p>
+        </div>
+        <div className="nb-copyright">
+          CrudoCotto &copy; {new Date().getFullYear()}
+        </div>
+      </footer>
+
+      {/* Notifica offline */}
+      <OfflineNotice />
+
+      {/* Prompt di installazione */}
+      <InstallPrompt />
+    </div>
   );
 };
 
